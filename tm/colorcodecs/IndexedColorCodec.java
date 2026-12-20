@@ -41,7 +41,7 @@ public class IndexedColorCodec extends ColorCodec {
 **/
 
     public int decode(int value) {
-        if (value < colorTable.length) {
+        if (value >= 0 && value < colorTable.length) {
             return colorTable[value];
         }
         return 0;   // undefined

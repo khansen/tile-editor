@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Ant if needed
+        run: |
+          if ! command -v ant >/dev/null; then
+            if [ "$RUNNER_OS" = macOS ]; then
+              brew install ant
+            else
+              sudo apt-get update
+              sudo apt-get install -y ant
+            fi
+          fi
+      - name: Run headless regression tests
+        env:
+          JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+        run: ant test
