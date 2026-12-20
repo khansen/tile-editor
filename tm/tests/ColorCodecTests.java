@@ -59,6 +59,8 @@ final class ColorCodecTests {
         int[] table = new int[] {0x000000, 0xFF0000, 0x00FF00, 0x0000FF};
         IndexedColorCodec codec = new IndexedColorCodec("idx2", 2, table, "indexed");
         TestAssertions.assertEquals(0x00FF00, codec.decode(2), "decode should return table entry");
+        TestAssertions.assertEquals(0, codec.decode(-1), "negative palette indices should be undefined");
+        TestAssertions.assertEquals(0, codec.decode(table.length), "one past the last entry should be undefined");
         TestAssertions.assertEquals(0, codec.decode(99), "decode should return 0 for out-of-range indices");
         TestAssertions.assertEquals(1, codec.encode(0xEE2200), "encode should choose nearest color table entry");
     }
